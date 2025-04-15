@@ -224,6 +224,67 @@ Then inside the app, enter something like:
 ---
 
 
+## ✅ Fix it: Manually mount your G: drive
 
+In WSL, try this:
+
+```bash
+sudo mkdir /mnt/g
+sudo mount -t drvfs G: /mnt/g
+```
+
+> 💡 This uses `drvfs` — the Windows-to-WSL filesystem bridge.
+
+If that works, then try:
+
+```bash
+ls /mnt/g
+```
+
+You should see your GitHub folders 🎉
+
+---
+
+## 🐳 Then, rerun Docker
+
+Now your Docker volume mount will work:
+
+```bash
+docker run -it --rm -v "/mnt/g/GitHub/ConvertImageToBase64/ConvertImageToBase64.Tests/Images:/data" convertimagebase64
+```
+
+When prompted:
+
+```
+Enter the path of the image:
+/data/image.png
+```
+
+---
+
+### 🛠 Optional: Make G: auto-mount in the future
+
+To avoid doing this manually every time:
+
+1. Run:  
+   ```bash
+   sudo nano /etc/wsl.conf
+   ```
+
+2. Add this:
+
+   ```ini
+   [automount]
+   enabled = true
+   mountFsTab = false
+   ```
+
+3. Save, then restart WSL:
+
+   ```bash
+   wsl --shutdown
+   ```
+
+---
 
 
