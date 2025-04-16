@@ -288,3 +288,68 @@ To avoid doing this manually every time:
 ---
 
 
+## 😎 Uploading your container image to Docker Hub 
+
+
+### 🔧 Step 1: Tag your Docker image
+
+Assuming your image is named `convertimagebase64`, you need to tag it with your Docker Hub username.
+
+```bash
+docker tag convertimagebase64 yourdockerhubusername/convertimagebase64:latest
+```
+
+Example (if your Docker Hub username is `lucyberry`):
+
+```bash
+docker tag convertimagebase64 lucyberry/convertimagebase64:latest
+```
+
+---
+
+### 🔐 Step 2: Login to Docker Hub
+
+```bash
+docker login
+```
+
+Enter your Docker Hub username and password (or personal access token if 2FA is enabled).
+
+---
+
+### 📤 Step 3: Push the image
+
+```bash
+docker push yourdockerhubusername/convertimagebase64:latest
+```
+
+Example:
+
+```bash
+docker push lucyberry/convertimagebase64:latest
+```
+
+It will upload the image layers to your Docker Hub repo.
+
+---
+
+### ✅ Step 4: Done!
+
+You can now use it anywhere with:
+
+```bash
+docker run yourdockerhubusername/convertimagebase64
+```
+
+---
+
+### 💡 Optional: Create a repo on Docker Hub
+
+- Go to [https://hub.docker.com](https://hub.docker.com)
+- Click on **Repositories > Create Repository**
+- Name it `convertimagebase64`
+- Leave visibility as public or private
+- Then push the image as shown above
+
+---
+
