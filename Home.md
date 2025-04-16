@@ -323,12 +323,6 @@ Enter your Docker Hub username and password (or personal access token if 2FA is 
 docker push yourdockerhubusername/convertimagebase64:latest
 ```
 
-Example:
-
-```bash
-docker push lucyberry/convertimagebase64:latest
-```
-
 It will upload the image layers to your Docker Hub repo.
 
 <img src="https://github.com/potatoscript/MyDocuments/blob/main/docker-upload-image1.png?raw=true" width=600px />
