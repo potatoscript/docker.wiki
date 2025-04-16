@@ -331,6 +331,8 @@ docker push lucyberry/convertimagebase64:latest
 
 It will upload the image layers to your Docker Hub repo.
 
+<img src="https://github.com/potatoscript/MyDocuments/blob/main/docker-upload-image1.png?raw=true" width=600px />
+
 ---
 
 ### ✅ Step 4: Done!
